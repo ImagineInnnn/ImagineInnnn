@@ -30,6 +30,7 @@ class InfosFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         criaAnuncio(view, R.id.adView4)
+        criaAnuncio(view, R.id.adView5)
     }
 
     fun criaAnuncio(view: View, id: Int) {
