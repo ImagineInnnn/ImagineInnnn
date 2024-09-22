@@ -1,112 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/scrollView"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    tools:context="br.com.battlepassCalculatorValorant.ui.fragment.ChartsFragment">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <LinearLayout
+    <ScrollView
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingBottom="14dp">
+        tools:context="br.com.battlepassCalculatorValorant.ui.fragment.ChartsFragment">
 
-        <br.com.battlepassCalculatorValorant.ui.Advertisement.AdvertisementView
-            android:id="@+id/adContainer3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center" />
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardChartExpPerTier"
-            style="@style/CardViewStyle"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="550dp">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="14dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
+            <br.com.battlepassCalculatorValorant.ui.views.CardModule
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center">
 
-                <TextView
-                    android:layout_width="match_parent"
+                <com.google.android.gms.ads.AdView
+                    android:id="@+id/adView_top"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/valorant"
-                    android:hint="@string/xp_por_tier"
-                    android:paddingLeft="24dp"
-                    android:paddingTop="24dp"
-                    android:paddingBottom="14dp"
-                    android:textColorHint="?attr/colorSecondary"
-                    android:textSize="20dp" />
+                    app:adSize="BANNER"
+                    app:adUnitId="@string/admob_card_id_test" />
+            </br.com.battlepassCalculatorValorant.ui.views.CardModule>
+
+            <br.com.battlepassCalculatorValorant.ui.views.CardModule
+                android:layout_width="match_parent"
+                android:layout_height="500dp"
+                android:layout_gravity="center"
+                app:title="@string/xp_por_tier">
 
                 <androidx.fragment.app.FragmentContainerView
                     android:id="@+id/fragmentChartExpPerTier"
                     android:name="br.com.battlepassCalculatorValorant.ui.fragment.Principal.ChartExpPerTierFragment"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+            </br.com.battlepassCalculatorValorant.ui.views.CardModule>
 
-        <br.com.battlepassCalculatorValorant.ui.Advertisement.AdvertisementView
-            android:id="@+id/adContainer4"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center" />
+            <br.com.battlepassCalculatorValorant.ui.views.CardModule
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center">
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardChartExpPerDay"
-            style="@style/CardViewStyle"
-            android:layout_width="match_parent"
-            android:layout_height="450dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
+                <com.google.android.gms.ads.AdView
+                    android:id="@+id/adView_center"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/valorant"
-                    android:hint="@string/exp_per_day"
-                    android:paddingLeft="24dp"
-                    android:paddingTop="24dp"
-                    android:paddingBottom="14dp"
-                    android:textColorHint="?attr/colorSecondary"
-                    android:textSize="20dp" />
+                    app:adSize="LARGE_BANNER"
+                    app:adUnitId="@string/admob_card_id_test" />
+            </br.com.battlepassCalculatorValorant.ui.views.CardModule>
+
+            <br.com.battlepassCalculatorValorant.ui.views.CardModule
+                android:layout_width="match_parent"
+                android:layout_height="500dp"
+                android:layout_gravity="center"
+                app:title="@string/exp_per_day">
 
                 <androidx.fragment.app.FragmentContainerView
                     android:id="@+id/fragmentChartExpPerDay"
                     android:name="br.com.battlepassCalculatorValorant.ui.fragment.Principal.ChartExpPerDayFragment"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+            </br.com.battlepassCalculatorValorant.ui.views.CardModule>
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardFragmentExpMissoes"
-            style="@style/CardViewStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <LinearLayout
+            <br.com.battlepassCalculatorValorant.ui.views.CardModule
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_gravity="center"
+                app:title="@string/exp_de_missoes">
 
                 <androidx.fragment.app.FragmentContainerView
                     android:id="@+id/fragmentExpMissoes"
                     android:name="br.com.battlepassCalculatorValorant.ui.fragment.Propriedades.ExpStatisticFragment"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+            </br.com.battlepassCalculatorValorant.ui.views.CardModule>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="55dp" />
-    </LinearLayout>
+            <br.com.battlepassCalculatorValorant.ui.views.CardModule
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center">
 
+                <com.google.android.gms.ads.AdView
+                    android:id="@+id/adView_bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:adSize="MEDIUM_RECTANGLE"
+                    app:adUnitId="@string/admob_card_id_test" />
+            </br.com.battlepassCalculatorValorant.ui.views.CardModule>
 
-</ScrollView>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="55dp" />
+        </LinearLayout>
+
+    </ScrollView>
+</layout>
