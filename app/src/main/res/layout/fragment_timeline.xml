@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
+        <import type="java.time.format.FormatStyle" />
         <variable
             name="viewmodel"
             type="br.com.samuelnunes.valorantpassbattle.ui.viewModel.fragment.infos.TimelineFragmentViewModel" />
@@ -32,7 +32,8 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/impact_font_family"
             android:paddingStart="8dp"
-            app:fadeAnimationText="@{viewmodel.dataInicioAto}"
+            app:localDate="@{viewmodel.dataInicioAto}"
+            app:localDateFormat="@{FormatStyle.SHORT}"
             android:textColor="?attr/colorOnPrimary"
             android:textSize="20sp"
             app:layout_constraintBottom_toBottomOf="@+id/data_inicial_do_ato_text"
@@ -59,7 +60,8 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/impact_font_family"
             android:paddingStart="8dp"
-            app:fadeAnimationText="@{viewmodel.dataFinalizacao}"
+            app:localDate="@{viewmodel.dataFinalizacao}"
+            app:localDateFormat="@{FormatStyle.SHORT}"
             android:textColor="?attr/colorOnPrimary"
             android:textSize="20sp"
             app:adiantado="@{viewmodel.diasAdiantadoAtrasado >= 0}"
@@ -88,7 +90,8 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/impact_font_family"
             android:paddingStart="8dp"
-            app:fadeAnimationText="@{viewmodel.dataFinalAto}"
+            app:localDate="@{viewmodel.dataFinalAto}"
+            app:localDateFormat="@{FormatStyle.SHORT}"
             android:textColor="?attr/colorOnPrimary"
             android:textSize="20sp"
             app:layout_constraintBottom_toBottomOf="@+id/data_final_do_ato_text"
